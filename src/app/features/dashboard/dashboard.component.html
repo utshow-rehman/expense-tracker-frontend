@@ -1,0 +1,147 @@
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 mb-6 sm:mb-8">
+  @for (stat of stats; track stat.title) {
+    <div class="bg-white rounded-xl shadow-sm p-4 sm:p-5 lg:p-6 border border-gray-100 hover:shadow-md transition-shadow">
+      <div class="flex items-center justify-between mb-3 sm:mb-4">
+        <div class="p-2.5 sm:p-3 bg-indigo-50 rounded-lg">
+          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="stat.icon" />
+          </svg>
+        </div>
+        <span 
+          class="text-xs sm:text-sm font-medium px-2 py-1 rounded"
+          [class.text-green-600]="stat.isPositive"
+          [class.bg-green-50]="stat.isPositive"
+          [class.text-red-600]="!stat.isPositive"
+          [class.bg-red-50]="!stat.isPositive"
+        >
+          {{ stat.change }}
+        </span>
+      </div>
+      <h3 class="text-gray-600 text-xs sm:text-sm font-medium mb-1">{{ stat.title }}</h3>
+      <p class="text-xl sm:text-2xl font-bold text-gray-900">{{ stat.value }}</p>
+    </div>
+  }
+</div>
+
+<!-- Charts and Recent Transactions -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+  <!-- Spending Chart -->
+  <div class="xl:col-span-2 bg-white rounded-xl shadow-sm p-4 sm:p-5 lg:p-6 border border-gray-100">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+      <h2 class="text-base sm:text-lg font-semibold text-gray-900">Spending Overview</h2>
+      <select class="px-3 sm:px-4 py-2 border border-gray-300 rounded-lg text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none w-full sm:w-auto">
+        <option>Last 7 days</option>
+        <option>Last 30 days</option>
+        <option>Last 3 months</option>
+        <option>Last year</option>
+      </select>
+    </div>
+    
+    <!-- Placeholder for chart -->
+    <div class="h-48 sm:h-56 md:h-64 flex items-center justify-center bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
+      <div class="text-center px-4">
+        <svg class="w-12 h-12 sm:w-16 sm:h-16 text-gray-400 mx-auto mb-3 sm:mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <p class="text-gray-500 text-xs sm:text-sm">Chart visualization will be displayed here</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Breakdown -->
+  <div class="bg-white rounded-xl shadow-sm p-4 sm:p-5 lg:p-6 border border-gray-100">
+    <h2 class="text-base sm:text-lg font-semibold text-gray-900 mb-4 sm:mb-6">Category Breakdown</h2>
+    
+    <div class="space-y-3 sm:space-y-4">
+      <div>
+        <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+          <span class="text-xs sm:text-sm font-medium text-gray-700 truncate pr-2">Food & Dining</span>
+          <span class="text-xs sm:text-sm font-semibold text-gray-900 flex-shrink-0">$850</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2">
+          <div class="bg-red-500 h-2 rounded-full transition-all duration-300" style="width: 45%"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+          <span class="text-xs sm:text-sm font-medium text-gray-700 truncate pr-2">Transport</span>
+          <span class="text-xs sm:text-sm font-semibold text-gray-900 flex-shrink-0">$450</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2">
+          <div class="bg-blue-500 h-2 rounded-full transition-all duration-300" style="width: 30%"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+          <span class="text-xs sm:text-sm font-medium text-gray-700 truncate pr-2">Entertainment</span>
+          <span class="text-xs sm:text-sm font-semibold text-gray-900 flex-shrink-0">$280</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2">
+          <div class="bg-purple-500 h-2 rounded-full transition-all duration-300" style="width: 20%"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+          <span class="text-xs sm:text-sm font-medium text-gray-700 truncate pr-2">Shopping</span>
+          <span class="text-xs sm:text-sm font-semibold text-gray-900 flex-shrink-0">$320</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2">
+          <div class="bg-yellow-500 h-2 rounded-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5 sm:mb-2">
+          <span class="text-xs sm:text-sm font-medium text-gray-700 truncate pr-2">Others</span>
+          <span class="text-xs sm:text-sm font-semibold text-gray-900 flex-shrink-0">$180</span>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2">
+          <div class="bg-gray-500 h-2 rounded-full transition-all duration-300" style="width: 15%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Transactions -->
+<div class="mt-4 sm:mt-5 lg:mt-6 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+  <div class="p-4 sm:p-5 lg:p-6 border-b border-gray-100">
+    <div class="flex items-center justify-between">
+      <h2 class="text-base sm:text-lg font-semibold text-gray-900">Recent Transactions</h2>
+      <a href="#" class="text-xs sm:text-sm text-indigo-600 hover:text-indigo-700 font-medium whitespace-nowrap">View all</a>
+    </div>
+  </div>
+  
+  <div class="divide-y divide-gray-100">
+    @for (transaction of recentTransactions; track transaction.name) {
+      <div class="p-4 sm:p-5 lg:p-6 hover:bg-gray-50 transition-colors">
+        <div class="flex items-center justify-between gap-3 sm:gap-4">
+          <div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+            <div class="p-2 sm:p-2.5 lg:p-3 rounded-lg flex-shrink-0" [class]="transaction.color">
+              <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-medium text-sm sm:text-base text-gray-900 truncate">{{ transaction.name }}</p>
+              <p class="text-xs sm:text-sm text-gray-500 truncate">{{ transaction.category }} • {{ transaction.date }}</p>
+            </div>
+          </div>
+          <div class="text-right flex-shrink-0">
+            <p 
+              class="font-semibold text-sm sm:text-base whitespace-nowrap"
+              [class.text-red-600]="transaction.amount < 0"
+              [class.text-green-600]="transaction.amount > 0"
+            >
+              {{ transaction.amount > 0 ? '+' : '' }}${{ transaction.amount | number:'1.2-2' }}
+            </p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -7,24 +7,23 @@ import { CommonModule } from '@angular/common';
   selector: 'app-register',
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './register.component.html',
-  styleUrl: './register.component.scss'
 })
 export class RegisterComponent {
   name = '';
   email = '';
   password = '';
   confirmPassword = '';
-  
+
   constructor(private router: Router) {}
-  
+
   onSubmit() {
     // TODO: Implement actual registration
-    console.log('Register attempt:', { 
-      name: this.name, 
-      email: this.email, 
-      password: this.password 
+    console.log('Register attempt:', {
+      name: this.name,
+      email: this.email,
+      password: this.password
     });
-    
+
     // Simulate successful registration
     localStorage.setItem('authToken', 'dummy-token');
     this.router.navigate(['/dashboard']);

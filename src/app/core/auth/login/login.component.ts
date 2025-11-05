@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -7,14 +7,15 @@ import { CommonModule } from '@angular/common';
   selector: 'app-login',
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './login.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoginComponent {
+  private router = inject(Router);
+
   email = '';
   password = '';
 
-  constructor(private router: Router) {}
-
-  onSubmit() {
+  onSubmit(): void {
     // TODO: Implement actual authentication
     console.log('Login attempt:', { email: this.email, password: this.password });
 

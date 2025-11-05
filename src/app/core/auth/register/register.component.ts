@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -7,16 +7,17 @@ import { CommonModule } from '@angular/common';
   selector: 'app-register',
   imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './register.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RegisterComponent {
+  private router = inject(Router);
+
   name = '';
   email = '';
   password = '';
   confirmPassword = '';
 
-  constructor(private router: Router) {}
-
-  onSubmit() {
+  onSubmit(): void {
     // TODO: Implement actual registration
     console.log('Register attempt:', {
       name: this.name,

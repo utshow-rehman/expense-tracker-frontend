@@ -37,15 +37,18 @@ export const routes: Routes = [
       },
       {
         path: 'expenses',
-        loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent) // TODO: Create expenses component
+        loadComponent: () =>
+          import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
       },
       {
         path: 'categories',
-        loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent) // TODO: Create reports component
+        loadComponent: () =>
+          import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
       },
       {
         path: 'subcategories',
-        loadComponent: () => import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent) // TODO: Create settings component
+        loadComponent: () =>
+          import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
       }
     ]
   },

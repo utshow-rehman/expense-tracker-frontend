@@ -1,1 +1,114 @@
-<p>table works!</p>
+@if (settings().loading) {
+  <div class="table-loading">
+    <p>Loading...</p>
+  </div>
+} @else if (settings().error) {
+  <div class="table-error">
+    <p>{{ settings().error }}</p>
+  </div>
+} @else if (totalRecords() === 0) {
+  <div class="table-empty">
+    <p>{{ settings().emptyMessage || 'No data available' }}</p>
+  </div>
+} @else {
+  <div class="table-container">
+    <table mat-table [dataSource]="dataSource()">
+      @for (column of columns(); track column.key) {
+        <ng-container [matColumnDef]="column.key">
+          <th 
+            *matHeaderCellDef
+            mat-header-cell 
+            [class.sortable]="column.sortable"
+            [style.width]="column.width">
+            {{ column.label }}
+          </th>
+          <td *matCellDef="let row" mat-cell [style.width]="column.width">
+            {{ getCellValue(row, column.key) }}
+          </td>
+        </ng-container>
+      }
+
+      @if (settings().showActions) {
+        <ng-container matColumnDef="actions">
+          <th 
+            *matHeaderCellDef
+            mat-header-cell
+            [style.width]="settings().actionColumnWidth || '120px'">
+            Actions
+          </th>
+          <td *matCellDef="let row" mat-cell [style.width]="settings().actionColumnWidth || '120px'">
+            <div class="action-buttons">
+              @for (action of availableActions(); track action.type) {
+                @if (isActionVisible(action, row)) {
+                  <button
+                    class="action-button"
+                    type="button"
+                    [attr.aria-label]="action.label || action.type"
+                    [attr.title]="action.tooltip || action.label || action.type"
+                    [class]="'action-' + action.type"
+                    [disabled]="isActionDisabled(action, row)"
+                    (click)="onActionClick(action, row)">
+                    <mat-icon>{{ getActionIcon(action) }}</mat-icon>
+                  </button>
+                }
+              }
+            </div>
+          </td>
+        </ng-container>
+      }
+
+      <tr *matHeaderRowDef="displayedColumns()" mat-header-row></tr>
+      <tr *matRowDef="let row; columns: displayedColumns()" mat-row></tr>
+    </table>
+
+    @if (settings().showPagination && totalRecords() > 0) {
+      <div class="table-pagination">
+        <div class="pagination-info">
+          Showing {{ pageStart() }}-{{ pageEnd() }} of {{ totalRecords() }} results
+        </div>
+        <div class="pagination-controls">
+          <div class="pagination-pagesize">
+            <span>Rows per page:</span>
+            <select 
+              class="pagesize-select" 
+              [ngModel]="pageSize()" 
+              (ngModelChange)="onPageSizeChange($event)">
+              @for (size of settings().pageSizeOptions || [5, 10, 20, 50]; track size) {
+                <option [value]="size">{{ size }}</option>
+              }
+            </select>
+          </div>
+          <div class="pagination-numbers">
+            <button 
+              class="pagination-button"
+              type="button" 
+              [disabled]="currentPage() === 0" 
+              (click)="previousPage()">
+              <mat-icon>chevron_left</mat-icon>
+            </button>
+            @for (page of pageNumbers(); track page) {
+              @if (page === -1) {
+                <span class="ellipsis">...</span>
+              } @else {
+                <button 
+                  class="pagination-button"
+                  type="button"
+                  [class.active]="currentPage() === page"
+                  (click)="goToPage(page)">
+                  {{ page + 1 }}
+                </button>
+              }
+            }
+            <button 
+              class="pagination-button"
+              type="button" 
+              [disabled]="currentPage() >= totalPages() - 1" 
+              (click)="nextPage()">
+              <mat-icon>chevron_right</mat-icon>
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

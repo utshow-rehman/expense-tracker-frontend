@@ -1,0 +1,49 @@
+<div class="dialog-header">
+  <h2 class="dialog-title" mat-dialog-title>Create New Category</h2>
+  <button class="close-button" mat-icon-button type="button" (click)="onCancel()">
+    <span class="close-icon">×</span>
+  </button>
+</div>
+
+<mat-dialog-content class="dialog-content">
+  <form class="category-form" [formGroup]="categoryForm">
+    <div class="form-group">
+      <label class="form-label" for="categoryName">Name</label>
+      <input
+        class="form-input"
+        formControlName="name"
+        id="categoryName"
+        placeholder="Enter a name for the item"
+        required
+        type="text"
+      />
+      @if (nameControl?.hasError('required') && nameControl?.touched) {
+        <div class="error-message">Name is a required field.</div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="categoryDescription">Description</label>
+      <textarea
+        class="form-textarea"
+        formControlName="description"
+        id="categoryDescription"
+        placeholder="Enter a description for the item (optional)"
+        rows="4"
+      ></textarea>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="dialog-actions">
+  <button class="btn btn-cancel" type="button" (click)="onCancel()">Cancel</button>
+  <button
+    class="btn btn-save"
+    type="button"
+    [disabled]="categoryForm.invalid"
+    (click)="onSubmit()"
+  >
+    Save
+  </button>
+</mat-dialog-actions>
+

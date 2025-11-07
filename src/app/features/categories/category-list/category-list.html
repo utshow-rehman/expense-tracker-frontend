@@ -1,0 +1,70 @@
+<section class="bg-white p-10">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-semibold">Categories</h2>
+    <button color="primary" mat-raised-button type="button" (click)="openCreateModal()">
+      Create Category
+    </button>
+  </div>
+
+  @if (categoriesResource.isLoading()) {
+    <div class="flex justify-center items-center p-8">
+      <p>Loading categories...</p>
+    </div>
+  } @else if (categoriesResource.error()) {
+    <div class="flex justify-center items-center p-8 text-red-600">
+      <p>Error loading categories: {{ categoriesResource.error()?.message || 'Unknown error' }}</p>
+    </div>
+  } @else {
+    <table class="mat-elevation-z8" mat-table [dataSource]="dataSource()">
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th *matHeaderCellDef mat-header-cell>Name</th>
+        <td *matCellDef="let category" mat-cell>{{ category.name }}</td>
+      </ng-container>
+
+      <!-- Description Column -->
+      <ng-container matColumnDef="description">
+        <th *matHeaderCellDef mat-header-cell>Description</th>
+        <td *matCellDef="let category" mat-cell>{{ category.description }}</td>
+      </ng-container>
+
+      <tr *matHeaderRowDef="displayedColumns" mat-header-row></tr>
+      <tr *matRowDef="let row; columns: displayedColumns" mat-row></tr>
+    </table>
+    <div class="custom-pagination">
+      <div class="pagination-info">
+        Showing {{ getPageStart() }}-{{ getPageEnd() }} of {{ getTotalRecords() }} results
+      </div>
+      <div class="pagination-controls">
+        <div class="pagination-pagesize">
+          <span>Rows per page:</span>
+          <select class="pagesize-select" [ngModel]="pageSize()" (ngModelChange)="onPageSizeChange($event)">
+            <option [value]="5">5</option>
+            <option [value]="10">10</option>
+            <option [value]="20">20</option>
+          </select>
+        </div>
+        <div class="pagination-numbers">
+          <button type="button" [disabled]="currentPage() === 0" (click)="previousPage()">
+            <mat-icon>chevron_left</mat-icon>
+          </button>
+          @for (page of getPageNumbers(); track page) {
+            @if (page === -1) {
+              <span class="ellipsis">...</span>
+            } @else {
+              <button 
+                type="button"
+                [class.active]="currentPage() === page"
+                (click)="goToPage(page)">
+                {{ page + 1 }}
+              </button>
+            }
+          }
+          <button type="button" [disabled]="currentPage() >= getTotalPages() - 1" (click)="nextPage()">
+            <mat-icon>chevron_right</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

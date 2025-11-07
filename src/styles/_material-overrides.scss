@@ -1,0 +1,439 @@
+/* Angular Material Component Customizations */
+/* This file contains all Material component style overrides */
+
+@layer components {
+  /* Table Theming - Flat Minimal Design */
+  .mat-mdc-table {
+    background-color: white;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none !important;
+    border: none;
+  }
+
+  /* Table Container */
+  .mat-mdc-table-container {
+    background-color: white;
+    border-radius: 0;
+    box-shadow: none !important;
+    overflow: visible;
+  }
+
+  /* Header Row - White background like the image */
+  .mat-mdc-header-row {
+    background-color: white !important;
+    border-bottom: 2px solid #d1d5db !important;
+    border-top: none;
+  }
+
+  /* Header Cells - Dark gray, regular/semi-bold, title case */
+  .mat-mdc-header-cell {
+    color: #374151 !important;
+    font-weight: 500 !important;
+    font-size: 0.875rem !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    padding: 16px !important;
+    border-bottom: none !important;
+  }
+
+  /* Sortable Header Cells */
+  .mat-mdc-header-cell.mat-sort-header {
+    cursor: pointer;
+    user-select: none;
+    
+    &:hover {
+      color: #1f2937 !important;
+    }
+  }
+
+  /* Sort Arrow Icons */
+  .mat-sort-header-arrow {
+    color: #9ca3af !important;
+    opacity: 0.6 !important;
+  }
+
+  .mat-sort-header-pointer-left,
+  .mat-sort-header-pointer-right,
+  .mat-sort-header-pointer-middle {
+    background-color: #9ca3af !important;
+  }
+
+  /* Data Rows */
+  .mat-mdc-row {
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    
+    &:hover {
+      background-color: white;
+    }
+
+    &:last-child {
+      border-bottom: 1px solid #e5e7eb;
+    }
+  }
+
+  /* Data Cells */
+  .mat-mdc-cell {
+    color: #374151 !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+    padding: 12px 16px !important;
+    border-bottom: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  /* Email column - gray text */
+  .mat-mdc-cell.mat-column-email {
+    color: #6b7280 !important;
+  }
+
+  /* Checkbox Cells */
+  .mat-mdc-header-cell.mat-column-select,
+  .mat-mdc-cell.mat-column-select {
+    width: 48px;
+    padding: 8px !important;
+  }
+
+  /* Actions Cell */
+  .mat-mdc-cell.mat-column-actions {
+    width: 120px;
+    text-align: center;
+  }
+
+  /* Action Buttons */
+  .mat-mdc-icon-button {
+    color: #6b7280 !important;
+    
+    &:hover {
+      color: #374151 !important;
+      background-color: #f3f4f6 !important;
+    }
+  }
+
+  /* Paginator Theming - Flat minimal design matching image */
+  .mat-mdc-paginator {
+    background-color: white !important;
+    border-top: none !important;
+    border-bottom: none !important;
+    color: #374151 !important;
+    font-size: 0.875rem !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  .mat-mdc-paginator-container {
+    padding: 16px 0 !important;
+    justify-content: space-between !important;
+    min-height: auto !important;
+    align-items: center !important;
+    display: flex !important;
+  }
+
+  .mat-mdc-paginator-page-size-label {
+    color: #374151 !important;
+    font-size: 0.875rem !important;
+    margin-right: 8px;
+    font-weight: 400 !important;
+  }
+
+  .mat-mdc-paginator-range-label {
+    color: #374151 !important;
+    font-size: 0.875rem !important;
+    margin: 0 !important;
+    font-weight: 400 !important;
+    order: -1 !important;
+    flex: 1 !important;
+  }
+
+  .mat-mdc-paginator-navigation-previous,
+  .mat-mdc-paginator-navigation-next,
+  .mat-mdc-paginator-navigation-first,
+  .mat-mdc-paginator-navigation-last {
+    color: #374151 !important;
+    background-color: white !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 4px !important;
+    margin: 0 4px !important;
+    
+    .mat-icon {
+      font-size: 18px !important;
+      width: 18px !important;
+      height: 18px !important;
+    }
+    
+    &:disabled {
+      color: #d1d5db !important;
+      opacity: 0.5 !important;
+      background-color: white !important;
+    }
+    
+    &:not(:disabled):hover {
+      color: #1f2937 !important;
+      background-color: #f3f4f6 !important;
+      border-color: #9ca3af !important;
+    }
+  }
+
+  .mat-mdc-select-value {
+    color: #374151 !important;
+    font-size: 0.875rem !important;
+    font-weight: 400 !important;
+  }
+
+  .mat-mdc-select-arrow {
+    color: #6b7280 !important;
+  }
+
+  .mat-mdc-select {
+    border: 1px solid #d1d5db !important;
+    border-radius: 4px !important;
+    padding: 4px 8px !important;
+    background-color: white !important;
+  }
+
+  /* Status Badges */
+  .status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
+    text-align: center;
+    
+    &.status-active {
+      background-color: #d1fae5;
+      color: #065f46;
+    }
+    
+    &.status-inactive {
+      background-color: #f3f4f6;
+      color: #6b7280;
+    }
+    
+    &.status-pending {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+  }
+
+  /* Search Input */
+  .mat-mdc-form-field.search-field {
+    .mat-mdc-text-field-wrapper {
+      background-color: white !important;
+      border: 1px solid #d1d5db !important;
+      border-radius: 6px !important;
+      
+      .mat-mdc-form-field-flex {
+        padding: 0 12px !important;
+      }
+    }
+    
+    .mat-mdc-form-field-icon-prefix,
+    .mat-mdc-form-field-icon-suffix {
+      color: #9ca3af !important;
+    }
+  }
+
+  /* Filter Dropdown Button */
+  .filter-button {
+    border: 1px solid #d1d5db !important;
+    border-radius: 6px !important;
+    padding: 8px 16px !important;
+    background-color: white !important;
+    color: #374151 !important;
+    font-size: 0.875rem !important;
+    
+    &:hover {
+      background-color: #f9fafb !important;
+      border-color: #9ca3af !important;
+    }
+  }
+
+  /* Custom Pagination Component */
+  .custom-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    
+    .pagination-info {
+      color: #374151;
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+    
+    .pagination-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .pagination-pagesize {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: #374151;
+      
+      .pagesize-select {
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        padding: 4px 8px;
+        background-color: white;
+        color: #374151;
+        font-size: 0.875rem;
+        cursor: pointer;
+        min-width: 60px;
+        
+        &:focus {
+          outline: none;
+          border-color: #5C6BC0;
+        }
+      }
+    }
+    
+    .pagination-numbers {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      
+      button {
+        min-width: 32px;
+        height: 32px;
+        border: 1px solid #d1d5db;
+        border-radius: 4px;
+        background-color: white;
+        color: #374151;
+        font-size: 0.875rem;
+        font-weight: 400;
+        cursor: pointer;
+        padding: 0 8px;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+        }
+        
+        &:hover:not(.active):not(:disabled) {
+          background-color: #f3f4f6;
+          border-color: #9ca3af;
+        }
+        
+        &.active {
+          background-color: #5C6BC0;
+          border-color: #5C6BC0;
+          color: white;
+          font-weight: 500;
+        }
+        
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+          background-color: white;
+        }
+      }
+      
+      .ellipsis {
+        padding: 0 4px;
+        color: #9ca3af;
+        font-size: 0.875rem;
+      }
+    }
+  }
+
+  /* Checkbox Theming */
+  .mat-mdc-checkbox {
+    .mdc-checkbox {
+      padding: 8px;
+    }
+    
+    .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background {
+      background-color: #5C6BC0 !important;
+      border-color: #5C6BC0 !important;
+    }
+    
+    .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background {
+      background-color: #5C6BC0 !important;
+      border-color: #5C6BC0 !important;
+    }
+  }
+
+  /* Table Row Borders - Thin light gray lines */
+  .mat-mdc-table tbody tr.mat-mdc-row {
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .mat-mdc-table thead tr.mat-mdc-header-row {
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* Button Theming */
+  .mat-mdc-raised-button,
+  .mat-mdc-unelevated-button,
+  .mat-mdc-button {
+    &.mat-primary {
+      background-color: #5C6BC0 !important;
+      color: white !important;
+      border-radius: 6px !important;
+      padding: 8px 16px !important;
+      font-size: 0.875rem !important;
+      font-weight: 500 !important;
+      text-transform: none !important;
+      box-shadow: none !important;
+
+      &:hover {
+        background-color: #4E5AB5 !important;
+      }
+    }
+  }
+
+  /* Card Theming */
+  .mat-mdc-card {
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    border-radius: 0.5rem;
+  }
+
+  /* Form Field Theming */
+  .mat-mdc-form-field {
+    &.mat-focused {
+      .mat-mdc-form-field-focus-overlay {
+        opacity: 0;
+      }
+    }
+  }
+
+  /* Dialog Theming */
+  .mat-mdc-dialog-container {
+    background-color: white !important;
+  }
+
+  .mat-mdc-dialog-surface {
+    background-color: white !important;
+  }
+
+  /* Elevation Classes Override for Flat Design */
+  .mat-elevation-z8,
+  .mat-elevation-z4,
+  .mat-elevation-z2,
+  .mat-elevation-z1 {
+    box-shadow: none !important;
+  }
+}
+
+
+

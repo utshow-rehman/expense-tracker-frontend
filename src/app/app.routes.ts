@@ -42,8 +42,8 @@ export const routes: Routes = [
       },
       {
         path: 'categories',
-        loadComponent: () =>
-          import('./features/dashboard/dashboard.component').then(m => m.DashboardComponent)
+        loadChildren: () =>
+          import('./features/categories/categories.route').then(m => m.categoriesRoutes)
       },
       {
         path: 'subcategories',

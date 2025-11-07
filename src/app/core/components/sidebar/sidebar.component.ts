@@ -33,7 +33,7 @@ export class SidebarComponent {
     {
       label: 'Categories',
       icon: 'reports',
-      route: '/app/reports',
+      route: '/app/categories/list',
       tooltip: 'View expense reports'
     },
     {

@@ -1,0 +1,269 @@
+<div class="p-6">
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Categories</h1>
+    <p class="text-gray-600 mt-2">Manage your expense categories</p>
+  </div>
+
+  @if (deleteError()) {
+    <div aria-live="polite" class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4" role="alert">
+      <p class="text-red-800">{{ deleteError() }}</p>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="flex justify-center items-center py-12">
+      <p class="text-gray-600">Loading categories...</p>
+    </div>
+  } @else if (error()) {
+    <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
+      <p class="text-red-800">Error loading categories: {{ error() }}</p>
+    </div>
+  } @else {
+    <div class="mb-4 flex justify-end">
+      <p-button label="Add Category" severity="info" type="button" (onClick)="openAddDialog()" />
+    </div>
+    <p-table
+      class="p-datatable-striped"
+      showGridlines="true"
+      [loading]="loading()"
+      [paginator]="true"
+      [rows]="rowsPerPage()"
+      [rowsPerPageOptions]="[5, 10, 20, 50]"
+      [tableStyle]="{ 'min-width': '50rem' }"
+      [value]="categories()"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="name">
+            Name <p-sortIcon field="name" />
+          </th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template let-category pTemplate="body">
+        <tr>
+          <td class="font-semibold">{{ category.name }}</td>
+          <td>{{ category.description || '-' }}</td>
+          <td>
+            <div class="flex items-center gap-2">
+              <button
+                aria-label="Edit category"
+                class="p-2 rounded-lg hover:bg-blue-50 text-blue-600 transition-colors"
+                type="button"
+                (click)="onEdit(category)"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    [attr.d]="getEditIconPath()"
+                  />
+                </svg>
+              </button>
+              <button
+                aria-label="Delete category"
+                class="p-2 rounded-lg hover:bg-red-50 text-red-600 transition-colors"
+                type="button"
+                (click)="onDelete(category)"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    [attr.d]="getDeleteIconPath()"
+                  />
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td class="text-center py-8 text-gray-500" colspan="3">
+            No categories found
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+
+  <p-dialog
+    header="Add category"
+    [breakpoints]="categoryDialogBreakpoints"
+    [closable]="true"
+    [draggable]="false"
+    [modal]="true"
+    [resizable]="false"
+    [style]="categoryDialogStyle"
+    [visible]="addDialogVisible()"
+    (visibleChange)="onAddDialogVisibleChange($event)"
+  >
+    <form class="flex flex-col gap-4" id="addCategoryForm" [formGroup]="addForm">
+      <div class="flex flex-col gap-2">
+        <label class="font-medium text-gray-800" for="add-category-name">Name</label>
+        <input
+          autocomplete="off"
+          class="w-full"
+          formControlName="name"
+          id="add-category-name"
+          pInputText
+          type="text"
+          [attr.aria-describedby]="
+            addForm.controls.name.invalid && addForm.controls.name.touched
+              ? 'add-category-name-error'
+              : null
+          "
+          [attr.aria-invalid]="addForm.controls.name.invalid && addForm.controls.name.touched"
+          [invalid]="addForm.controls.name.invalid && addForm.controls.name.touched"
+        />
+        @if (addForm.controls.name.invalid && addForm.controls.name.touched) {
+          <p class="text-sm text-red-700" id="add-category-name-error" role="alert">
+            @if (addForm.controls.name.errors?.['required']) {
+              Name is required.
+            } @else if (addForm.controls.name.errors?.['maxlength']) {
+              Name must be at most 200 characters.
+            }
+          </p>
+        }
+      </div>
+      <div class="flex flex-col gap-2">
+        <label class="font-medium text-gray-800" for="add-category-description">Description</label>
+        <textarea
+          class="w-full min-h-[96px]"
+          formControlName="description"
+          id="add-category-description"
+          pTextarea
+          [attr.aria-describedby]="
+            addForm.controls.description.invalid && addForm.controls.description.touched
+              ? 'add-category-description-error'
+              : null
+          "
+          [attr.aria-invalid]="
+            addForm.controls.description.invalid && addForm.controls.description.touched
+          "
+          [invalid]="addForm.controls.description.invalid && addForm.controls.description.touched"
+        ></textarea>
+        @if (addForm.controls.description.invalid && addForm.controls.description.touched) {
+          <p class="text-sm text-red-700" id="add-category-description-error" role="alert">
+            Description must be at most 2000 characters.
+          </p>
+        }
+      </div>
+    </form>
+    @if (addFormError()) {
+      <p class="text-sm text-red-700 mt-2" role="alert">{{ addFormError() }}</p>
+    }
+    <ng-template pTemplate="footer">
+      <div class="flex justify-end gap-2">
+        <p-button
+          label="Cancel"
+          severity="secondary"
+          type="button"
+          [disabled]="addSaving()"
+          (onClick)="closeAddDialog()"
+        />
+        <p-button
+          form="addCategoryForm"
+          label="Save"
+          severity="info"
+          type="submit"
+          [loading]="addSaving()"
+          (click)="submitAddCategory()"
+        />
+      </div>
+    </ng-template>
+  </p-dialog>
+
+  <p-dialog
+    header="Update category"
+    [breakpoints]="categoryDialogBreakpoints"
+    [closable]="true"
+    [draggable]="false"
+    [modal]="true"
+    [resizable]="false"
+    [style]="categoryDialogStyle"
+    [visible]="editDialogVisible()"
+    (visibleChange)="onEditDialogVisibleChange($event)"
+  >
+    <form class="flex flex-col gap-4" id="editCategoryForm" [formGroup]="editForm">
+      <div class="flex flex-col gap-2">
+        <label class="font-medium text-gray-800" for="edit-category-name">Name</label>
+        <input
+          autocomplete="off"
+          class="w-full"
+          formControlName="name"
+          id="edit-category-name"
+          pInputText
+          type="text"
+          [attr.aria-describedby]="
+            editForm.controls.name.invalid && editForm.controls.name.touched
+              ? 'edit-category-name-error'
+              : null
+          "
+          [attr.aria-invalid]="editForm.controls.name.invalid && editForm.controls.name.touched"
+          [invalid]="editForm.controls.name.invalid && editForm.controls.name.touched"
+        />
+        @if (editForm.controls.name.invalid && editForm.controls.name.touched) {
+          <p class="text-sm text-red-700" id="edit-category-name-error" role="alert">
+            @if (editForm.controls.name.errors?.['required']) {
+              Name is required.
+            } @else if (editForm.controls.name.errors?.['maxlength']) {
+              Name must be at most 200 characters.
+            }
+          </p>
+        }
+      </div>
+      <div class="flex flex-col gap-2">
+        <label class="font-medium text-gray-800" for="edit-category-description">Description</label>
+        <textarea
+          class="w-full min-h-[96px]"
+          formControlName="description"
+          id="edit-category-description"
+          pTextarea
+          [attr.aria-describedby]="
+            editForm.controls.description.invalid && editForm.controls.description.touched
+              ? 'edit-category-description-error'
+              : null
+          "
+          [attr.aria-invalid]="
+            editForm.controls.description.invalid && editForm.controls.description.touched
+          "
+          [invalid]="editForm.controls.description.invalid && editForm.controls.description.touched"
+        ></textarea>
+        @if (editForm.controls.description.invalid && editForm.controls.description.touched) {
+          <p class="text-sm text-red-700" id="edit-category-description-error" role="alert">
+            Description must be at most 2000 characters.
+          </p>
+        }
+      </div>
+    </form>
+    @if (editFormError()) {
+      <p class="text-sm text-red-700 mt-2" role="alert">{{ editFormError() }}</p>
+    }
+    <ng-template pTemplate="footer">
+      <div class="flex justify-end gap-2">
+        <p-button
+          label="Cancel"
+          severity="secondary"
+          type="button"
+          [disabled]="editSaving()"
+          (onClick)="closeEditDialog()"
+        />
+        <p-button
+          form="editCategoryForm"
+          label="Update"
+          severity="info"
+          type="submit"
+          [loading]="editSaving()"
+          (click)="submitUpdateCategory()"
+        />
+      </div>
+    </ng-template>
+  </p-dialog>
+
+  <p-confirmdialog [breakpoints]="categoryDialogBreakpoints" [style]="categoryDialogStyle" />
+</div>
